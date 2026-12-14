@@ -1,9 +1,10 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import {
   LayoutDashboard, Briefcase, Bookmark, User, MessageSquare, Bell,
   Users, PlusCircle, BarChart3, Building2, Settings, ShieldCheck, FileText,
   GraduationCap, Award, CreditCard, UserCog, Sparkles, RefreshCw, Menu, X,
+  ChevronRight, ChevronLeft,
 } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 
@@ -55,17 +56,16 @@ const navByRole = {
   ],
 };
 
-function NavLinks({ items, location, onNavigate }) {
+function NavLinks({ items, location, onNavigate, collapsed = false }) {
   return (
     <nav className="space-y-1">
       {items.map((item) => {
         const active = location.pathname === item.href;
         return (
-          <Link key={item.href} to={item.href} onClick={onNavigate}
-            className={`flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm transition ${
-              active ? 'bg-accent-500/15 text-accent-300' : 'text-white/60 hover:bg-white/[0.05] hover:text-white'
-            }`}>
-            <item.icon size={17} /> {item.label}
+          <Link key={item.href} to={item.href} onClick={onNavigate} title={collapsed ? item.label : undefined}
+            className={`flex items-center gap-3 rounded-xl py-2.5 text-sm transition ${collapsed ? 'justify-center px-2 group-hover/sidebar:justify-start group-hover/sidebar:px-3' : 'px-3'} ${active ? 'bg-accent-500/15 text-accent-300' : 'text-white/60 hover:bg-white/[0.05] hover:text-white'}`}>
+            <item.icon size={17} className="shrink-0" />
+            <span className={collapsed ? 'hidden group-hover/sidebar:inline' : 'inline'}>{item.label}</span>
           </Link>
         );
       })}
@@ -79,6 +79,9 @@ export default function DashboardLayout({ children, role }) {
   const navigate = useNavigate();
   const items = navByRole[role] || [];
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [pinned, setPinned] = useState(false);
+
+  useEffect(() => { setPinned(false); }, [location.pathname]);
 
   const handleSignOut = async () => {
     await signOut();
@@ -87,12 +90,9 @@ export default function DashboardLayout({ children, role }) {
 
   return (
     <div className="min-h-screen bg-nova-950">
-      {/* Mobile top bar — the sidebar below is desktop-only, so sign out and
-          navigation would otherwise be completely inaccessible on small screens. */}
       <div className="flex items-center justify-between border-b border-white/[0.06] px-4 py-3 lg:hidden">
         <Link to="/" className="flex items-center gap-2">
-          <div className="h-7 w-7 rounded-lg bg-gradient-to-br from-accent-400 to-accent-600" />
-          <span className="font-display font-bold">Stratos Nova</span>
+          <img src="/stratos-nova-logo.svg" alt="Stratos Nova HR Solutions Private Limited" className="h-9 w-auto max-w-[190px] object-contain object-left" />
         </Link>
         <button onClick={() => setMobileOpen(!mobileOpen)} className="rounded-lg p-2 text-white/70 hover:bg-white/[0.06]" aria-label="Toggle menu">
           {mobileOpen ? <X size={22} /> : <Menu size={22} />}
@@ -107,20 +107,23 @@ export default function DashboardLayout({ children, role }) {
           </div>
         </div>
       )}
-
       <div className="flex">
-        <aside className="hidden w-64 shrink-0 border-r border-white/[0.06] p-4 lg:block">
-          <Link to="/" className="mb-8 flex items-center gap-2 px-2 pt-2">
-            <div className="h-7 w-7 rounded-lg bg-gradient-to-br from-accent-400 to-accent-600" />
-            <span className="font-display font-bold">Stratos Nova</span>
-          </Link>
-          <NavLinks items={items} location={location} />
+        <aside className={`group/sidebar relative hidden shrink-0 overflow-hidden border-r border-white/[0.06] p-3 transition-[width] duration-300 ease-out lg:block ${pinned ? 'w-64' : 'w-20 hover:w-64'}`}>
+          <div className="mb-6 flex items-center justify-between gap-2 px-1 pt-2">
+            <Link to="/" className="min-w-0 overflow-hidden">
+              <img src="/stratos-nova-logo.svg" alt="Stratos Nova HR Solutions Private Limited" className="h-10 w-[190px] max-w-none object-contain object-left" />
+            </Link>
+            <button type="button" onClick={() => setPinned((value) => !value)} aria-label={pinned ? 'Collapse sidebar' : 'Keep sidebar expanded'} aria-pressed={pinned} title={pinned ? 'Unpin sidebar' : 'Pin sidebar open'} className="grid h-8 w-8 shrink-0 place-items-center rounded-lg border border-white/10 text-white/55 transition hover:bg-white/10 hover:text-white">
+              {pinned ? <ChevronLeft size={17} /> : <ChevronRight size={17} />}
+            </button>
+          </div>
+          <NavLinks items={items} location={location} collapsed={!pinned} />
           <div className="mt-8 border-t border-white/[0.06] pt-4">
-            <div className="px-3 text-xs text-white/40">{profile?.email}</div>
-            <button onClick={handleSignOut} className="mt-2 w-full rounded-xl px-3 py-2.5 text-left text-sm text-white/60 hover:bg-white/[0.05]">Sign out</button>
+            <div className={`truncate px-3 text-xs text-white/40 ${pinned ? 'block' : 'hidden group-hover/sidebar:block'}`}>{profile?.email}</div>
+            <button onClick={handleSignOut} title="Sign out" className={`mt-2 w-full rounded-xl px-3 py-2.5 text-left text-sm text-white/60 hover:bg-white/[0.05] ${pinned ? 'block' : 'hidden group-hover/sidebar:block'}`}>Sign out</button>
           </div>
         </aside>
-        <main className="flex-1 p-6 lg:p-10">{children}</main>
+        <main className="min-w-0 flex-1 p-6 lg:p-10">{children}</main>
       </div>
     </div>
   );
