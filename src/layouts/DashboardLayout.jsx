@@ -58,7 +58,7 @@ const navByRole = {
 
 function NavLinks({ items, location, onNavigate, collapsed = false }) {
   return (
-    <nav className="space-y-1">
+    <nav className={collapsed ? "hidden space-y-1 group-hover/sidebar:block" : "space-y-1"}>
       {items.map((item) => {
         const active = location.pathname === item.href;
         return (
