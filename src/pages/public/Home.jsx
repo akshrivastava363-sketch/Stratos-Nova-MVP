@@ -201,8 +201,7 @@ export default function Home() {
       <footer className="border-t border-white/[0.06] px-6 py-12">
         <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-6 sm:flex-row">
           <div className="flex items-center gap-2">
-            <div className="h-7 w-7 rounded-lg bg-gradient-to-br from-accent-400 to-accent-600" />
-            <span className="font-display font-bold">Stratos Nova</span>
+            <img src="/stratos-nova-logo-light.svg" alt="Stratos Nova HR Solutions Private Limited" className="h-10 w-auto max-w-[210px] object-contain" />
           </div>
           <div className="flex gap-6 text-sm text-white/50">
             <Link to="/jobs">Jobs</Link>
