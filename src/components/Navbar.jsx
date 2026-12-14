@@ -26,7 +26,7 @@ export default function Navbar() {
     <header className="sticky top-0 z-50 border-b border-white/[0.06] bg-nova-950/80 backdrop-blur-xl">
       <nav className="mx-auto flex max-w-7xl items-center justify-between px-6 py-4">
         <Link to="/" className="flex items-center gap-2">
-          <img src="/stratos-nova-logo.svg" alt="Stratos Nova HR Solutions Private Limited" className="h-10 w-auto max-w-[210px] object-contain object-left" />
+          <img src="/stratos-nova-logo-light.svg" alt="Stratos Nova HR Solutions Private Limited" className="h-10 w-auto max-w-[210px] object-contain object-left" />
           <span className="font-display text-lg font-bold tracking-tight">Stratos Nova</span>
         </Link>
         <div className="hidden items-center gap-8 md:flex">
