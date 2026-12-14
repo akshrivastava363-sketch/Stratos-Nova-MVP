@@ -5,6 +5,7 @@ import { useAuth } from '../../context/AuthContext';
 import { supabase } from '../../lib/supabase';
 import { getEffectivePlan } from '../../lib/entitlement';
 import DashboardLayout from '../../layouts/DashboardLayout';
+import InsightStatCard from '../../components/InsightStatCard';
 
 export default function EmployerDashboard() {
   const { user } = useAuth();
@@ -60,7 +61,7 @@ export default function EmployerDashboard() {
           { label: 'Active Jobs', value: jobs.length, icon: TrendingUp },
           { label: 'Plan', value: plan?.name || 'Free', icon: Percent },
         ].map((s) => (
-          <div key={s.label} className="card"><s.icon size={18} className="mb-3 text-accent-400" /><div className="font-display text-2xl font-bold">{s.value}</div><div className="text-xs text-white/40">{s.label}</div></div>
+          <InsightStatCard key={s.label} label={s.label} value={s.value} icon={s.icon} category="employer" description="This figure summarizes your company's hiring activity and current workspace plan. Use the sidebar to manage the underlying jobs, candidates or subscription." />
         ))}
       </div>
       <div className="card">
