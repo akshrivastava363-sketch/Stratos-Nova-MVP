@@ -110,7 +110,7 @@ export default function DashboardLayout({ children, role }) {
       <div className="flex">
         <aside className={`group/sidebar relative hidden shrink-0 overflow-hidden border-r border-white/[0.06] p-3 transition-[width] duration-300 ease-out lg:block ${pinned ? 'w-64' : 'w-20 hover:w-64'}`}>
           <div className="mb-6 flex items-center justify-between gap-2 px-1 pt-2">
-            <Link to="/" className="min-w-0 overflow-hidden">
+            <Link to="/" className={`min-w-0 overflow-hidden ${pinned ? "block" : "hidden group-hover/sidebar:block"}`}>
               <img src="/stratos-nova-logo-light.svg" alt="Stratos Nova HR Solutions Private Limited" className="h-10 w-[190px] max-w-none object-contain object-left" />
             </Link>
             <button type="button" onClick={() => setPinned((value) => !value)} aria-label={pinned ? 'Collapse sidebar' : 'Keep sidebar expanded'} aria-pressed={pinned} title={pinned ? 'Unpin sidebar' : 'Pin sidebar open'} className="grid h-8 w-8 shrink-0 place-items-center rounded-lg border border-white/10 text-white/55 transition hover:bg-white/10 hover:text-white">
