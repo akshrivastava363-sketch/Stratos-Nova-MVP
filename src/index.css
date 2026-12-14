@@ -27,3 +27,16 @@
   .skeleton { @apply animate-pulse bg-white/[0.06] rounded-lg; }
   .badge { @apply rounded-full px-3 py-1 text-xs; }
 }
+
+/* Refined role-specific motion for contextual detail dialogs */
+.insight-dialog{animation:insight-metric .34s cubic-bezier(.16,1,.3,1)}
+.insight-admin{animation:insight-admin .4s cubic-bezier(.16,1,.3,1)}
+.insight-candidate{animation:insight-candidate .38s cubic-bezier(.16,1,.3,1)}
+.insight-employer{animation:insight-employer .4s cubic-bezier(.16,1,.3,1)}
+.insight-recruiter{animation:insight-recruiter .38s cubic-bezier(.16,1,.3,1)}
+@keyframes insight-metric{from{opacity:0;transform:translateY(18px) scale(.98);filter:blur(4px)}to{opacity:1;transform:translateY(0) scale(1);filter:blur(0)}}
+@keyframes insight-admin{from{opacity:0;transform:translateX(-22px) scale(.98)}to{opacity:1;transform:translateX(0) scale(1)}}
+@keyframes insight-candidate{from{opacity:0;transform:translateY(22px) scale(.96)}to{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes insight-employer{from{opacity:0;transform:scale(.94) rotateX(5deg)}to{opacity:1;transform:scale(1) rotateX(0)}}
+@keyframes insight-recruiter{from{opacity:0;transform:translateX(20px) scale(.98)}to{opacity:1;transform:translateX(0) scale(1)}}
+@media(prefers-reduced-motion:reduce){.insight-dialog{animation:none!important}}
