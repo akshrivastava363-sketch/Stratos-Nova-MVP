@@ -4,6 +4,7 @@ import { Briefcase, Bookmark, Send, Award, TrendingUp, AlertCircle, ChevronRight
 import { useAuth } from '../../context/AuthContext';
 import { supabase } from '../../lib/supabase';
 import DashboardLayout from '../../layouts/DashboardLayout';
+import InsightStatCard from '../../components/InsightStatCard';
 
 const statusColor = {
   applied: 'bg-blue-500/15 text-blue-300', under_review: 'bg-yellow-500/15 text-yellow-300',
@@ -110,7 +111,7 @@ export default function CandidateDashboard() {
           { label: 'Assessments Done', value: assessmentCount, icon: Award },
           { label: 'Interviews', value: applications.filter((a) => a.status?.includes('interview')).length, icon: Briefcase },
         ].map((s) => (
-          <div key={s.label} className="card"><s.icon size={18} className="mb-3 text-accent-400" /><div className="font-display text-2xl font-bold">{s.value}</div><div className="text-xs text-white/40">{s.label}</div></div>
+          <InsightStatCard key={s.label} label={s.label} value={s.value} icon={s.icon} category="candidate" description="This figure summarizes your own activity in the recruitment workspace. Use the sidebar to manage the underlying records." />
         ))}
       </div>
 
