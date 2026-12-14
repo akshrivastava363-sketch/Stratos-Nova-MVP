@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight, Target, Zap, Shield, CheckCircle2, Star, Sparkles, MessageCircle, Mail, AlertTriangle } from 'lucide-react';
 import Navbar from '../../components/Navbar';
+import InsightStatCard from '../../components/InsightStatCard';
 import { supabase } from '../../lib/supabase';
 import { WHATSAPP_NUMBER, CONTACT_EMAIL } from '../../lib/contactConfig';
 
@@ -117,10 +118,7 @@ export default function Home() {
       <section className="border-y border-white/[0.06] bg-white/[0.02] px-6 py-12">
         <div className="mx-auto grid max-w-5xl grid-cols-2 gap-8 sm:grid-cols-4">
           {stats.map((s) => (
-            <div key={s.label} className="text-center">
-              <div className="font-display text-3xl font-bold text-white">{s.value}</div>
-              <div className="mt-1 text-sm text-white/50">{s.label}</div>
-            </div>
+            <div key={s.label} className="min-w-0"><InsightStatCard label={s.label} value={s.value} category="metric" description={`${s.value} is the current public-facing headline figure for ${s.label.toLowerCase()}. It is presented as a platform overview indicator, not as a live account-specific report.`} /></div>
           ))}
         </div>
       </section>
