@@ -61,8 +61,7 @@ export default function Login({ expectedRole, heading, registerHref = '/register
     <div className="flex min-h-screen items-center justify-center bg-nova-950 px-6 py-12">
       <div className="w-full max-w-md">
         <Link to="/" className="mb-8 flex items-center justify-center gap-2">
-          <div className="h-8 w-8 rounded-lg bg-gradient-to-br from-accent-400 to-accent-600" />
-          <span className="font-display text-lg font-bold">Stratos Nova</span>
+          <img src="/stratos-nova-logo-light.svg" alt="Stratos Nova HR Solutions Private Limited" className="h-12 w-auto max-w-[240px] object-contain" />
         </Link>
         <div className="card">
           <h1 className="mb-1 font-display text-2xl font-bold">{heading || 'Welcome back'}</h1>
