@@ -4,6 +4,7 @@ import { Briefcase, Users, CheckCircle2 } from 'lucide-react';
 import { useAuth } from '../../context/AuthContext';
 import { supabase } from '../../lib/supabase';
 import DashboardLayout from '../../layouts/DashboardLayout';
+import InsightStatCard from '../../components/InsightStatCard';
 
 export default function RecruiterDashboard() {
   const { user } = useAuth();
@@ -29,7 +30,7 @@ export default function RecruiterDashboard() {
           { label: 'Completed', value: completed.length, icon: CheckCircle2 },
           { label: 'Total', value: assignments.length, icon: Users },
         ].map((s) => (
-          <div key={s.label} className="card"><s.icon size={18} className="mb-3 text-accent-400" /><div className="font-display text-2xl font-bold">{s.value}</div><div className="text-xs text-white/40">{s.label}</div></div>
+          <InsightStatCard key={s.label} label={s.label} value={s.value} icon={s.icon} category="recruiter" description="This figure summarizes assignments currently associated with your recruiter account." />
         ))}
       </div>
       <div className="card">
