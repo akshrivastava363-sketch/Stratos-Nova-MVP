@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { Users, Building2, Briefcase, FileCheck, ShieldAlert, UserCog } from 'lucide-react';
 import { supabase } from '../../lib/supabase';
 import DashboardLayout from '../../layouts/DashboardLayout';
+import InsightStatCard from '../../components/InsightStatCard';
 
 export default function AdminDashboard() {
   const [stats, setStats] = useState(null);
@@ -38,7 +39,7 @@ export default function AdminDashboard() {
           ['Total Users', stats?.totalUsers, Users], ['Candidates', stats?.candidates, Users], ['Employers', stats?.employers, Building2],
           ['Recruiters', stats?.recruiters, UserCog], ['Jobs Posted', stats?.jobs, Briefcase], ['Applications', stats?.applications, FileCheck],
         ].map(([label, value, Icon]) => (
-          <div key={label} className="card"><Icon size={18} className="mb-3 text-accent-400" /><div className="font-display text-2xl font-bold">{value ?? '—'}</div><div className="text-xs text-white/40">{label}</div></div>
+          <InsightStatCard key={label} label={label} value={value} icon={Icon} category="admin" description="This figure counts records currently available to administrators in the Stratos Nova recruitment workspace." />
         ))}
       </div>
       <div className="card">
